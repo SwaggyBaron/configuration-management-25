@@ -1,0 +1,4 @@
+server:
+  host: localhost
+  port: 8080.0
+  workers: 8
