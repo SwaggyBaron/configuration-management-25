@@ -62,7 +62,9 @@ class Evaluator(Transformer):
         """Resolve a previously declared constant."""
         name = str(items[0])
         if name not in self.constants:
-            raise ValueError(f"Неизвестная константа: {name}")
+            raise ValueError(
+                f"Неизвестная константа: {name}"
+            )
         return self.constants[name]
 
     def binary(self, items):
