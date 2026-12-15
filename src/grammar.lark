@@ -1,0 +1,23 @@
+start: declaration* value?
+declaration: NAME "is" value
+?value: NUMBER -> number
+      | STRING -> string
+      | dictionary
+      | expression
+dictionary: "{" [pair ("," pair)* ","?] "}"
+pair: NAME "=" value
+expression: "@(" operation ")"
+?operation: OP operand operand -> binary
+          | "min" operand operand+ -> minimum
+          | "mod" operand operand -> modulo
+          | NAME -> reference
+?operand: value | NAME -> reference | INT -> integer
+OP: "+" | "-" | "*"
+NAME: /[_a-z]+/
+NUMBER: /\d*\.\d+/
+INT: /\d+/
+STRING: /"[^"\r\n]*"/
+%ignore /'[^\n]*/
+%ignore /\|#[\s\S]*?#\|/
+%import common.WS
+%ignore WS
